@@ -118,8 +118,14 @@ This screen waits for a real controller button. Simulated key presses and openin
 
 ## To do
 
-- **Floor level and room boundary are wrong.** The boundary setup screens normally need a controller, so they were skipped. Ideas:
-  - With hand tracking on, open Settings → Boundary and redraw the boundary by hand (stationary or room scale).
-  - Over USB, the shell has addresses for the boundary screens: `systemux://guardian/setup`, `systemux://guardian/stationary-setup`, `systemux://guardian/roomscale-setup` and `systemux://dialog/guardian-adjust`.
-  - The pairing service accepts a "reset guardian" command (15001) and a "reset headset view" command (15002).
+- **Floor level and room boundary are wrong.** The boundary setup screens normally need a controller, so they were skipped.
+- What the headset has now: an automatic "stationary" boundary that was never drawn. Read with `adb shell dumpsys activity service com.oculus.vrguardianservice`: the active guardian shows `type = stationary` and `isPainted = false`. Its position was captured wherever the headset happened to be at the time, which is why the floor height is off.
+- Sending the boundary command over USB does reach the headset's boundary setup flow:
+  `adb shell am broadcast --receiver-foreground -n com.oculus.vrshell/.ShellControlBroadcastReceiver -a com.oculus.vrshell.intent.action.GUARDIAN`
+  The log then shows `GuardianSetupFlow`. It has only been tried while the headset was asleep, so whether the setup screen appears still needs checking with the headset on.
+- Other routes to try:
+  - With hand tracking on, open Settings → Boundary and choose the stationary or room-scale setup.
+  - The shell has addresses for the boundary screens: `systemux://guardian/setup`, `systemux://guardian/stationary-setup`, `systemux://guardian/roomscale-setup` and `systemux://dialog/guardian-adjust`.
+  - The pairing service accepts a "reset guardian" command (15001) and a "reset headset view" command (15002). These need the headset's device key, which the phone app now holds.
   - A single controller would make this straightforward.
+- Do not send the boundary service's `com.oculus.vrguardianservice.DUMP_TABLE` broadcast. It only prints an internal table, not the settings.
