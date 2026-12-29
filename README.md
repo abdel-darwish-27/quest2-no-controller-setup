@@ -110,7 +110,11 @@ The setup then finishes.
 
 The headset starts with an automatic boundary that was never drawn, so its floor height is wrong.
 
-The first boundary screen you reach asks for controllers. A different entry point in the headset's menu offers the boundary setup for hands, with on-screen instructions for drawing the boundary and setting the floor with your hands.
+The first boundary screen you reach asks for controllers, but another screen in Settings supports hands:
+
+1. Open **Settings → Physical Space**. Put the headset on and keep your hands where it can see them.
+2. Choose **Set floor level** and follow the on-screen instructions.
+3. Choose **Create new boundary** and draw it by hand.
 
 ## What does not work
 
@@ -148,3 +152,7 @@ These were tried and failed on the tested headset:
 - **quest-bootloader-unlocker** by darknight1050, which documents which firmware versions can be unlocked.
 
 Meta Quest is a trademark of Meta Platforms, Inc. This project is not affiliated with Meta.
+
+## Licence
+
+Released under the [MIT Licence](LICENSE).

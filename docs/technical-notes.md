@@ -104,8 +104,8 @@ This screen waits for a real controller button. Simulated key presses and openin
 ### 8. Draw the boundary and set the floor
 
 - The headset starts with an automatic boundary that was never drawn, so the floor height is wrong.
-- The first boundary screen reached from Settings asks for controllers. Use the entry point in the headset's menu that offers the boundary setup for hands instead.
-- Follow the on-screen instructions to draw the boundary and set the floor with your hands. On the tested headset this produced a room-scale boundary.
+- The first boundary screen reached from Settings asks for controllers. The screen that supports hands is Settings → Physical Space.
+- Choose **Set floor level** and follow the on-screen instructions. Then choose **Create new boundary** and draw it by hand. On the tested headset this produced a room-scale boundary. Keep hand tracking on and your hands visible.
 
 ## Things that did not work
 
@@ -125,7 +125,7 @@ This screen waits for a real controller button. Simulated key presses and openin
 ## Boundary and floor
 
 - After setup the headset had an automatic "stationary" boundary that was never drawn. Its position was captured wherever the headset happened to be at the time, which made the floor height wrong. Read with `adb shell dumpsys activity service com.oculus.vrguardianservice`, it showed `type = stationary` and `isPainted = false`.
-- The first boundary screen reached from Settings asks for controllers. A different entry point in the headset's menu offers the boundary setup for hands, and the boundary was drawn by hand from there.
+- The first boundary screen reached from Settings asks for controllers. Settings → Physical Space supports hands, with **Set floor level** and **Create new boundary**, and the boundary was drawn by hand from there.
 - Afterwards the headset reported a boundary of type `roomscale` with `isPainted = true`.
 - Findings from reading the headset's boundary app (`com.oculus.guardian`, copied off with `adb pull`):
   - The boundary setup screens have a hands version. The "draw boundary" screen shows a hands instruction video instead of the controller one when hands are the active input, so hand tracking has to be on and your hands visible before the screen is opened.
