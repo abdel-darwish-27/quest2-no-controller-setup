@@ -1,10 +1,10 @@
 # Meta Quest 2 without controllers: completing setup on firmware v60 without updating
 
-Final status: completed on one headset (Meta Quest 2, Horizon OS v60, no controllers). Results may differ on other firmware versions.
+Final status: completed on one headset (Meta Quest 2, Horizon OS v60, no controllers). Hand tracking is on and a room-scale boundary was drawn by hand. Results may differ on other firmware versions.
 
 ## Summary
 
-A Quest 2 stuck on the "pair your controllers" screen during setup can be completed without controllers and without updating the firmware. The method uses a Linux PC with Bluetooth to send the headset's own setup commands, then USB debugging for the remaining steps. Hand tracking replaces the controllers at the end.
+A Quest 2 stuck on the "pair your controllers" screen during setup can be completed without controllers and without updating the firmware. The method uses a Linux PC with Bluetooth to send the headset's own setup commands, then USB debugging for the remaining steps. Hand tracking replaces the controllers at the end, for the last setup screen and for the boundary.
 
 ## The headset
 
@@ -101,6 +101,12 @@ This screen waits for a real controller button. Simulated key presses and openin
 - Take the headset off for about ten seconds and put it back on. The setup screen returns.
 - Open the menu with your hands: hold up your left hand, look at your palm, and tap the palm with your right index finger. The setup continues.
 
+### 8. Draw the boundary and set the floor
+
+- The headset starts with an automatic boundary that was never drawn, so the floor height is wrong.
+- The first boundary screen reached from Settings asks for controllers. Use the entry point in the headset's menu that offers the boundary setup for hands instead.
+- Follow the on-screen instructions to draw the boundary and set the floor with your hands. On the tested headset this produced a room-scale boundary.
+
 ## Things that did not work
 
 - Setting a device key of our own: it blocked the phone app permanently until a factory reset.
@@ -116,21 +122,16 @@ This screen waits for a real controller button. Simulated key presses and openin
 - Do not publish your Wi-Fi password or device key.
 - Stay off the headset's Bluetooth while the phone app is pairing.
 
-## To do
+## Boundary and floor
 
-- **Floor level and room boundary are wrong.** The boundary setup screens normally need a controller, so they were skipped.
-- What the headset has now: an automatic "stationary" boundary that was never drawn. Read with `adb shell dumpsys activity service com.oculus.vrguardianservice`: the active guardian shows `type = stationary` and `isPainted = false`. Its position was captured wherever the headset happened to be at the time, which is why the floor height is off.
-- Sending the boundary command over USB does reach the headset's boundary setup flow:
-  `adb shell am broadcast --receiver-foreground -n com.oculus.vrshell/.ShellControlBroadcastReceiver -a com.oculus.vrshell.intent.action.GUARDIAN`
-  The log then shows `GuardianSetupFlow`. It has only been tried while the headset was asleep, so whether the setup screen appears still needs checking with the headset on.
-- Other routes to try:
-  - With hand tracking on, open Settings → Boundary and choose the stationary or room-scale setup.
-  - The shell has addresses for the boundary screens: `systemux://guardian/setup`, `systemux://guardian/stationary-setup`, `systemux://guardian/roomscale-setup` and `systemux://dialog/guardian-adjust`.
-  - The pairing service accepts a "reset guardian" command (15001) and a "reset headset view" command (15002). These need the headset's device key, which the phone app now holds.
-  - A single controller would make this straightforward.
+- After setup the headset had an automatic "stationary" boundary that was never drawn. Its position was captured wherever the headset happened to be at the time, which made the floor height wrong. Read with `adb shell dumpsys activity service com.oculus.vrguardianservice`, it showed `type = stationary` and `isPainted = false`.
+- The first boundary screen reached from Settings asks for controllers. A different entry point in the headset's menu offers the boundary setup for hands, and the boundary was drawn by hand from there.
+- Afterwards the headset reported a boundary of type `roomscale` with `isPainted = true`.
 - Findings from reading the headset's boundary app (`com.oculus.guardian`, copied off with `adb pull`):
   - The boundary setup screens have a hands version. The "draw boundary" screen shows a hands instruction video instead of the controller one when hands are the active input, so hand tracking has to be on and your hands visible before the screen is opened.
-  - The "draw boundary" screen has two buttons: one starts the drawing, the other is a "skip" button that creates a stationary boundary where you are. With hand tracking, either should be usable by pinching.
+  - The "draw boundary" screen has two buttons: one starts the drawing, the other creates a stationary boundary where you are. With hand tracking, either should be usable by pinching.
   - There are separate screens for confirming the floor level, creating a "desk" boundary, and adjusting its height by hand.
   - Sending text commands straight to the boundary service is not possible over USB. It only accepts them from Meta's own system apps.
+- Sending the boundary command over USB does reach the headset's boundary setup flow, though this was only tried while the headset was asleep:
+  `adb shell am broadcast --receiver-foreground -n com.oculus.vrshell/.ShellControlBroadcastReceiver -a com.oculus.vrshell.intent.action.GUARDIAN`
 - Do not send the boundary service's `com.oculus.vrguardianservice.DUMP_TABLE` broadcast. It only prints an internal table, not the settings.

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">The headset's Bluetooth setup protocol</title>
+  <desc id="desc">A key exchange in the clear, then encrypted setup commands, each sent on a fresh connection. While no device key is stored, the headset accepts the commands without further sign-in.</desc>
+  <defs>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/>
+    </marker>
+    <style>
+      .bg { fill: #0b1220; }
+      .actor { fill: #121c31; stroke: #2b3b5c; stroke-width: 2; }
+      .name { fill: #e2e8f0; font: 700 20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .sub { fill: #94a3b8; font: 400 14px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .life { stroke: #2b3b5c; stroke-width: 2; stroke-dasharray: 4 6; }
+      .m1 { stroke: #22d3ee; stroke-width: 3; fill: none; }
+      .m2 { stroke: #60a5fa; stroke-width: 3; fill: none; }
+      .mt { fill: #e2e8f0; font: 500 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .note { fill: #172554; stroke: #3b82f6; stroke-width: 1.5; }
+      .nt { fill: #dbeafe; font: 400 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .good { fill: #0b2a20; stroke: #34d399; stroke-width: 2; }
+      .gt { fill: #a7f3d0; font: 600 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .gd { fill: #d1fae5; font: 400 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .warn { fill: #2a1d0b; stroke: #f59e0b; stroke-width: 2; }
+      .wt { fill: #fde68a; font: 600 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .wd { fill: #fde68a; font: 400 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .cmd { fill: #e2e8f0; font: 500 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .h { fill: #64748b; font: 700 14px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 1.5px; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="660" rx="18"/>
+
+  <rect class="actor" x="90" y="40" width="260" height="70" rx="14"/>
+  <text class="name" x="220" y="68" text-anchor="middle">Computer</text>
+  <text class="sub" x="220" y="92" text-anchor="middle">tools/pq.py over Bluetooth LE</text>
+  <rect class="actor" x="850" y="40" width="260" height="70" rx="14"/>
+  <text class="name" x="980" y="68" text-anchor="middle">Headset</text>
+  <text class="sub" x="980" y="92" text-anchor="middle">pairing service on the Quest 2</text>
+  <line class="life" x1="220" y1="110" x2="220" y2="470"/>
+  <line class="life" x1="980" y1="110" x2="980" y2="470"/>
+
+  <text class="h" x="90" y="146">1. KEY EXCHANGE, IN THE CLEAR</text>
+  <path class="m1" d="M 222 180 L 966 180" marker-end="url(#arrowCyan)"/>
+  <text class="mt" x="590" y="170" text-anchor="middle">HELLO: client public key, random bytes, certificate hash</text>
+  <path class="m1" d="M 978 222 L 234 222" marker-end="url(#arrowCyan)"/>
+  <text class="mt" x="600" y="212" text-anchor="middle">headset public key, plus a challenge only if a device key is stored</text>
+
+  <rect class="note" x="300" y="248" width="600" height="64" rx="12"/>
+  <text class="nt" x="600" y="274" text-anchor="middle">Both sides now share a session key (X25519, then HSalsa20).</text>
+  <text class="nt" x="600" y="297" text-anchor="middle">Every later message is encrypted with XSalsa20-Poly1305.</text>
+
+  <text class="h" x="90" y="348">2. SETUP COMMANDS, ONE PER FRESH CONNECTION</text>
+  <path class="m2" d="M 222 382 L 966 382" marker-end="url(#arrowBlue)"/>
+  <text class="cmd" x="590" y="372" text-anchor="middle">9002 clock · 9101 safety warning · 14001 app download · 9201 setup complete</text>
+  <path class="m2" d="M 222 418 L 966 418" marker-end="url(#arrowBlue)"/>
+  <text class="cmd" x="590" y="408" text-anchor="middle">6007 automatic updates off · 1005 Wi-Fi on · 1002 Wi-Fi connect</text>
+  <path class="m2" d="M 978 454 L 234 454" marker-end="url(#arrowBlue)"/>
+  <text class="mt" x="600" y="444" text-anchor="middle">reply to each: status 0 means accepted</text>
+
+  <rect class="good" x="90" y="500" width="500" height="126" rx="14"/>
+  <text class="gt" x="114" y="532">No device key stored (after a factory reset)</text>
+  <text class="gd" x="114" y="560">Commands are accepted straight after the key</text>
+  <text class="gd" x="114" y="582">exchange. This is the state to stay in.</text>
+  <text class="gd" x="114" y="608">The phone app can still claim the headset.</text>
+
+  <rect class="warn" x="620" y="500" width="490" height="126" rx="14"/>
+  <text class="wt" x="644" y="532">A device key is stored</text>
+  <text class="wd" x="644" y="560">The headset then demands a signed challenge</text>
+  <text class="wd" x="644" y="582">first, and refuses every other key.</text>
+  <text class="wd" x="644" y="608">Setting a key of your own blocks the phone app.</text>
+</svg>

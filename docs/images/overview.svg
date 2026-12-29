@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="618" viewBox="0 0 1200 618" role="img" aria-labelledby="title desc">
+  <title id="title">How the setup works without controllers</title>
+  <desc id="desc">A phone, a headset and a computer. The computer sends setup commands to the headset over Bluetooth and USB, while the phone pairs and signs in over Bluetooth. No firmware update is used.</desc>
+  <defs>
+    <marker id="arrowBt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowUsb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowPhone" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+    </marker>
+    <style>
+      .bg { fill: #0b1220; }
+      .panel { fill: #121c31; stroke: #2b3b5c; stroke-width: 2; }
+      .label { font: 700 22px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .head { fill: #e2e8f0; font: 700 26px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .sub { fill: #94a3b8; font: 400 16px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .small { fill: #cbd5e1; font: 500 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .tag { font: 600 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .bt { fill: #22d3ee; }
+      .usb { fill: #fbbf24; }
+      .phone { fill: #f472b6; }
+      .ok { fill: #34d399; font: 600 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .no { fill: #f87171; font: 600 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .line { fill: none; stroke-width: 3; stroke-dasharray: 9 7; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="618" rx="18"/>
+
+  <!-- Phone -->
+  <rect x="150" y="120" width="60" height="34" rx="8" fill="#121c31" stroke="#2b3b5c" stroke-width="2"/>
+  <circle cx="180" cy="137" r="5" fill="#f472b6"/>
+  <rect class="panel" x="60" y="150" width="240" height="250" rx="22"/>
+  <text class="label phone" x="180" y="215" text-anchor="middle">Phone</text>
+  <text class="sub" x="180" y="245" text-anchor="middle">Meta Horizon app</text>
+  <text class="small" x="180" y="290" text-anchor="middle">pairs with a code</text>
+  <text class="small" x="180" y="315" text-anchor="middle">signs in to your account</text>
+  <text class="small" x="180" y="355" text-anchor="middle">keeps the headset's key</text>
+
+  <!-- Headset -->
+  <rect class="panel" x="480" y="150" width="240" height="250" rx="34"/>
+  <path d="M 540 150 q 60 60 120 0 z" fill="#0b1220"/>
+  <text class="head" x="600" y="250" text-anchor="middle">Meta Quest 2</text>
+  <text class="sub" x="600" y="280" text-anchor="middle">Horizon OS v60</text>
+  <text class="small" x="600" y="325" text-anchor="middle">firmware left unchanged</text>
+  <text class="small" x="600" y="352" text-anchor="middle">hand tracking, no controllers</text>
+
+  <!-- Computer -->
+  <rect class="panel" x="900" y="150" width="240" height="250" rx="22"/>
+  <rect x="945" y="180" width="150" height="88" rx="8" fill="#0b1220" stroke="#2b3b5c" stroke-width="2"/>
+  <rect x="1005" y="278" width="30" height="12" rx="3" fill="#2b3b5c"/>
+  <rect x="980" y="290" width="80" height="8" rx="3" fill="#2b3b5c"/>
+  <text class="label" x="1020" y="330" text-anchor="middle" fill="#e2e8f0">Computer</text>
+  <text class="small" x="1020" y="362" text-anchor="middle">sends setup commands</text>
+  <text class="small" x="1020" y="384" text-anchor="middle">fixes pairing over USB</text>
+
+  <!-- Phone to headset -->
+  <path class="line phone" d="M 304 215 L 472 215" stroke="#f472b6" marker-end="url(#arrowPhone)"/>
+  <text class="tag phone" x="390" y="198" text-anchor="middle">Bluetooth</text>
+  <path class="line" d="M 476 350 L 308 350" stroke="#f472b6" marker-end="url(#arrowPhone)"/>
+
+  <!-- Computer to headset -->
+  <path class="line" d="M 896 215 L 728 215" stroke="#22d3ee" marker-end="url(#arrowBt)"/>
+  <text class="tag bt" x="812" y="198" text-anchor="middle">Bluetooth LE</text>
+  <path class="line" d="M 896 270 L 728 270" stroke="#fbbf24" marker-end="url(#arrowUsb)"/>
+  <text class="tag usb" x="812" y="253" text-anchor="middle">USB debugging</text>
+  <path class="line" d="M 728 372 L 896 372" stroke="#22d3ee" marker-end="url(#arrowBt)"/>
+
+  <!-- Legend -->
+  <rect class="panel" x="60" y="440" width="1080" height="136" rx="16"/>
+  <text class="ok" x="90" y="472">Works on a controller-less Quest 2 without updating the firmware</text>
+  <text class="sub" x="90" y="499">Tested on one headset: Horizon OS v60, build 50686620069900150.</text>
+  <text class="no" x="90" y="528">Not used: firmware update, bootloader unlock or a Meta developer account.</text>
+  <text class="small" x="90" y="553">USB debugging is switched on while the headset is offline.</text>
+</svg>
