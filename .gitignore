@@ -1,0 +1,10 @@
+*.log
+*.apk
+*.zip
+*.exe
+*.png
+__pycache__/
+venv/
+.env
+quest2_device_key.txt
+quest2_device_cert_hash.txt
