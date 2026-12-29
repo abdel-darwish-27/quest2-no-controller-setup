@@ -128,4 +128,9 @@ This screen waits for a real controller button. Simulated key presses and openin
   - The shell has addresses for the boundary screens: `systemux://guardian/setup`, `systemux://guardian/stationary-setup`, `systemux://guardian/roomscale-setup` and `systemux://dialog/guardian-adjust`.
   - The pairing service accepts a "reset guardian" command (15001) and a "reset headset view" command (15002). These need the headset's device key, which the phone app now holds.
   - A single controller would make this straightforward.
+- Findings from reading the headset's boundary app (`com.oculus.guardian`, copied off with `adb pull`):
+  - The boundary setup screens have a hands version. The "draw boundary" screen shows a hands instruction video instead of the controller one when hands are the active input, so hand tracking has to be on and your hands visible before the screen is opened.
+  - The "draw boundary" screen has two buttons: one starts the drawing, the other is a "skip" button that creates a stationary boundary where you are. With hand tracking, either should be usable by pinching.
+  - There are separate screens for confirming the floor level, creating a "desk" boundary, and adjusting its height by hand.
+  - Sending text commands straight to the boundary service is not possible over USB. It only accepts them from Meta's own system apps.
 - Do not send the boundary service's `com.oculus.vrguardianservice.DUMP_TABLE` broadcast. It only prints an internal table, not the settings.
